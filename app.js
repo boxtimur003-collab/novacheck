@@ -1,0 +1,11 @@
+'use strict';
+const q=id=>document.getElementById(id);
+const el=(name, cls, value)=>{const n=document.createElement(name);if(cls)n.className=cls;if(value!==undefined)n.textContent=String(value);return n};
+const tones=new Set(['active','done','approved','proposed','testing']);
+function badge(label,tone){return el('span','badge '+(tones.has(tone)?tone:'proposed'),label)}
+function card(agent){const a=el('article','card');const top=el('div','card-top');top.append(el('span','agent-number',agent.mark),badge(agent.status,agent.tone));const main=el('div');main.append(el('h3','',agent.name),el('p','',agent.task));const output=el('div','output');output.append(el('strong','','Результат / задача'),el('p','',agent.output));a.append(top,main,output);return a}
+function idea(i){const a=el('article','idea');const top=el('div','card-top');top.append(el('span','phase','Этап '+i.phase),badge(i.status,i.tone));a.append(top,el('h3','',i.title),el('p','',i.description));return a}
+function check(c){const a=el('article','card check');const top=el('div','card-top');top.append(el('span','platform',c.platform),badge(c.status,c.tone));a.append(top,el('h3','',c.title),el('p','',c.detail));let u;try{u=new URL(c.url)}catch{}if(u&&u.origin==='https://github.com'&&u.pathname.startsWith('/boxtimur003-collab/nova-browser/actions/runs/')){const link=el('a','','Открыть проверку ↗');link.href=u.href;link.rel='noopener noreferrer';a.append(link)}return a}
+function render(s){const date=new Date(s.updatedAt);if(!Number.isNaN(date.valueOf())){q('updated').dateTime=s.updatedAt;q('updated').textContent='Отчёт: '+new Intl.DateTimeFormat('ru-RU',{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/Moscow'}).format(date)+' МСК'}q('agents').replaceChildren(...s.agents.map(card));q('idea-list').replaceChildren(...s.ideas.map(idea));q('check-list').replaceChildren(...s.checks.map(check));q('decision').textContent=s.decision;q('notice').hidden=true}
+async function load(){try{const r=await fetch('./status.json',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);render(await r.json())}catch{q('notice').textContent='Не удалось обновить отчёт. Попробуйте перезагрузить страницу.';q('notice').hidden=false;q('updated').textContent='Отчёт пока недоступен'}}
+load();setInterval(()=>{if(!document.hidden)load()},60000);
