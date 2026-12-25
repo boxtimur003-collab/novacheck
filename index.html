@@ -2,21 +2,31 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NovaCheck — TimurBrowser</title>
-<meta name="description" content="Открытая панель прогресса команды TimurBrowser">
+<title>NovaCheck — Центр проектов</title>
+<meta name="description" content="Единая открытая панель задач и проверенных этапов проектов">
 <meta name="color-scheme" content="dark">
 <link rel="stylesheet" href="style.css">
 <script src="app.js" defer></script>
+<link rel="stylesheet" href="dashboard.css">
+<script src="dashboard.js" defer></script>
 </head>
 <body>
-<header class="wrap top"><a class="brand" href="./" aria-label="NovaCheck"><span class="logo">N<span>✦</span></span><span>NovaCheck<small>Команда TimurBrowser</small></span></a><a class="source" href="https://github.com/boxtimur003-collab/nova-browser" rel="noopener noreferrer">Исходный проект ↗</a></header>
-<main class="wrap">
-<section class="hero"><div><p class="eyebrow"><span class="pulse"></span> Открытая панель разработки</p><h1>Пять ролей.<br><em>Один браузер.</em></h1><p class="lead">Задачи, предложения, связи и проверенные результаты команды TimurBrowser.</p></div><div class="summary"><span>Состояние команды</span><strong>05 <small>ролей</small></strong><div><span class="mark live"></span>Работа по этапам</div><time id="updated">Загружаем отчёт…</time><span id="last-check" class="last-check" role="status">Ожидаем обновления</span></div></section>
-<nav aria-label="Разделы"><a href="#team">Команда</a><a href="#flow">Связи</a><a href="#ideas">Идеи</a><a href="#checks">Проверки</a></nav>
+<header class="wrap top"><a class="brand" href="#overview" aria-label="NovaCheck, обзор проектов"><span class="logo">N<span>✦</span></span><span>NovaCheck<small>Центр проектов</small></span></a><span class="public-label"><span class="pulse"></span>Публичный отчёт</span></header>
+<main class="wrap dashboard-main">
+<div class="workspace-tabs" role="tablist" aria-label="Панель NovaCheck"><button id="overview-tab" role="tab" aria-selected="true" aria-controls="overview-panel" tabindex="0">Обзор проектов</button><button id="browser-tab" role="tab" aria-selected="false" aria-controls="browser-panel" tabindex="-1">TimurBrowser · команда</button></div>
+<div id="overview-panel" role="tabpanel" aria-labelledby="overview-tab">
+<section class="dashboard-hero"><div class="dashboard-intro"><p class="eyebrow">РАЗРАБОТКА · ПРОВЕРКИ · ВЫПУСКИ</p><h1>Все проекты.<br><em>Один обзор.</em></h1><p class="lead">Сразу видно, что в работе, что проверено и где нужны реальные сборки. Проценты отражают этапы задач, а не обещание релиза.</p><div class="snapshot"><span>Отчёт: <time id="projects-updated">загрузка…</time></span><span id="project-refresh" role="status">Проверяем данные…</span></div></div><aside class="overview-summary"><div class="overview-ring" id="overall-ring" role="progressbar" aria-label="Общий прогресс активных проектов" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div><strong id="overall-number">—</strong><span>общий прогресс</span></div></div><div class="overview-stats"><div><strong id="active-count">—</strong><span>проекта в работе</span></div><div><strong id="task-count">—</strong><span>задач учтено</span></div><div><strong id="complete-count">—</strong><span>этапов завершено</span></div></div></aside></section>
+<details class="methodology"><summary>Как считаются проценты?</summary><p>Каждая задача получает этап: <b>0%</b> — не начато; <b>25%</b> — в работе; <b>50%</b> — исходники прошли независимую проверку; <b>75%</b> — проверки выбранного этапа прошли; <b>100%</b> — конкретный этап завершён и результат передан (для задачи выпуска — пакет проверен и выпущен). Прогресс проекта — среднее этапов его задач. Общий прогресс — сумма этапов всех задач активных проектов, делённая на число этих задач, с округлением до целого. Проекты, ожидающие материалы или поставленные на паузу, не входят в общий расчёт. 75% не означает готовность EXE или APK.</p></details>
+<div class="project-toolbar"><div class="project-filters" aria-label="Фильтр проектов"><button aria-pressed="true" data-project-filter="all">Все</button><button aria-pressed="false" data-project-filter="active">В работе</button><button aria-pressed="false" data-project-filter="waiting">Ожидают</button><button aria-pressed="false" data-project-filter="paused">На паузе</button></div><span id="project-found" role="status">Загрузка…</span></div>
+<div id="project-notice" class="notice" role="status" hidden></div><div id="project-groups"><p class="empty-message">Загружаем проекты…</p></div>
+</div>
+<div id="browser-panel" role="tabpanel" aria-labelledby="browser-tab" hidden>
+<section class="hero browser-hero"><div><p class="eyebrow">ТИМУРБРАУЗЕР · РАБОЧИЙ ЖУРНАЛ</p><h1>Команда<br><em>TimurBrowser.</em></h1><p class="lead">Сохранён опубликованный журнал ролей, идей, связей и подтверждённых проверок. Это не внутренняя переписка.</p></div><div class="summary"><span>Состояние команды</span><strong>05 <small>ролей</small></strong><div><span class="mark live"></span>Работа по этапам</div><time id="updated">Загружаем отчёт…</time><span id="last-check" class="last-check" role="status">Ожидаем обновления</span></div></section>
+<nav aria-label="Разделы команды"><a href="#team">Команда</a><a href="#flow">Связи</a><a href="#ideas">Идеи</a><a href="#checks">Проверки</a></nav>
 <section id="team"><div class="section-title"><h2>Команда</h2><span>5 направлений · рабочие заметки и результаты</span></div><p class="team-intro">Рабочие заметки показывают опубликованные идеи, этапы, решения и результаты каждого агента. Новые записи автоматически появляются после обновления отчёта.</p><div id="agents" class="grid"></div></section>
 <section id="flow"><div class="section-title"><h2>Как связана работа</h2><span>От идеи до независимой проверки</span></div><div class="flow panel"><div class="flowline"><div class="node"><b>03</b><span>Генератор идей</span></div><span class="arrow" aria-hidden="true">→</span><div class="node"><b>02</b><span>Контролёр</span></div><span class="arrow" aria-hidden="true">→</span><div class="node"><b>01 + 04</b><span>Разработка и дизайн</span></div><span class="arrow" aria-hidden="true">→</span><div class="node"><b>05</b><span>Интеграция</span></div></div><div class="return"><span>↳</span> Интегратор передаёт сборку контролёру. Если проверка не проходит, задача возвращается на доработку.</div></div></section>
 <section id="ideas"><div class="section-title"><h2>Идеи и решения</h2><span>Приоритеты без обещаний незавершённых функций</span></div><div class="legend"><span class="badge approved">Согласовано</span><span class="badge proposed">Предложено</span><span class="badge testing">На проверке</span><span class="badge done">Проверено</span></div><div id="idea-list" class="ideas"></div></section>
 <section id="checks"><div class="section-title"><h2>Проверки сборок</h2><span>Только подтверждённые результаты</span></div><div id="check-list" class="grid checks"></div><aside class="decision"><div class="signal">✓</div><div><h3>Правило выпуска</h3><p id="decision">Загружаем решение…</p></div></aside></section>
-<div class="notice" id="notice" role="status" hidden></div></main>
-<footer class="wrap footer"><div><strong>NovaCheck</strong> · статический публичный отчёт</div><div>Обновляемые рабочие заметки и результаты, без личных сообщений.</div><a href="status.json">Данные отчёта ↗</a></footer>
+<div class="notice" id="notice" role="status" hidden></div></div></main>
+<footer class="wrap footer"><div><strong>NovaCheck</strong> · статический публичный отчёт</div><div>Отчёт по задачам, без личных сообщений. <a href="projects.json">Данные проектов ↗</a></div><a href="status.json">Журнал браузера ↗</a></footer>
 </body></html>
